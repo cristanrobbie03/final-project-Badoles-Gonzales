@@ -1,3 +1,4 @@
+## AI Log
 ## Entry 1: November 25, 2026
 User story: As a user, I want to search anime by title so that I can quickly find the anime I am looking for.
 What I asked: I asked ChatGPT to help me create user stories and suggest features for my AniScope anime catalog website.
