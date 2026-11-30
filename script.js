@@ -11,7 +11,6 @@ let watchlist = JSON.parse(localStorage.getItem("aniscope-watchlist") || "[]");
 
 let selectedAnime = null;
 
-// CLEAN ANIME DESCRIPTION
 function cleanSynopsis(text) {
   if (!text) return "No description available.";
 
@@ -29,7 +28,6 @@ function cleanSynopsis(text) {
     .trim();
 }
 
-// FETCH ANIME FROM ANILIST
 async function fetchAnime(genre) {
   const query = `
     query ($genre: String) {
@@ -82,7 +80,6 @@ async function fetchAnime(genre) {
   return result.data.Page.media;
 }
 
-// LOAD 30 ANIME PER GENRE
 async function loadAnime() {
   statusText.textContent = "Loading anime and covers...";
   genreSections.innerHTML = "";
@@ -126,7 +123,6 @@ async function loadAnime() {
   renderWatchlist();
 }
 
-// CREATE ANIME CARD WITH COVER
 function createCard(anime) {
   const saved = watchlist.some((item) => item.id === anime.id);
 
@@ -156,7 +152,6 @@ function createCard(anime) {
   `;
 }
 
-// DISPLAY GENRE
 function renderGenre(name, animeList) {
   genreSections.innerHTML += `
     <section class="genre-section">
@@ -169,7 +164,6 @@ function renderGenre(name, animeList) {
   `;
 }
 
-// SEARCH ANIME
 search.addEventListener("input", function () {
   const query = search.value.toLowerCase();
 
@@ -180,7 +174,6 @@ search.addEventListener("input", function () {
   });
 });
 
-// VIEW ANIME DETAILS
 function showDetails(id) {
   selectedAnime = allAnime.find((anime) => anime.id === id);
 
@@ -193,8 +186,7 @@ function showDetails(id) {
   document.getElementById("modal-info").textContent =
     `${selectedAnime.genre} | ${selectedAnime.type} | ` +
     `${selectedAnime.year} | Rating: ${selectedAnime.rating}`;
-
-  // CLEAN DESCRIPTION BEFORE DISPLAYING
+  
   document.getElementById("modal-synopsis").textContent = cleanSynopsis(
     selectedAnime.synopsis,
   );
@@ -204,7 +196,6 @@ function showDetails(id) {
   document.getElementById("anime-modal").classList.add("show");
 }
 
-// UPDATE MODAL BUTTON
 function updateModalButton() {
   const saved = watchlist.some((item) => item.id === selectedAnime.id);
 
@@ -213,7 +204,6 @@ function updateModalButton() {
     : "Add to Watchlist";
 }
 
-// ADD OR REMOVE WATCHLIST
 function toggleWatchlist(id) {
   const anime = allAnime.find((item) => item.id === id);
 
@@ -237,7 +227,6 @@ function toggleWatchlist(id) {
   }
 }
 
-// REFRESH ANIME CARDS
 function renderAllGenres() {
   genreSections.innerHTML = "";
 
@@ -250,7 +239,6 @@ function renderAllGenres() {
   });
 }
 
-// DISPLAY WATCHLIST
 function renderWatchlist() {
   const grid = document.getElementById("watchlist-grid");
   const empty = document.getElementById("empty-watchlist");
@@ -285,19 +273,16 @@ function renderWatchlist() {
   empty.style.display = watchlist.length ? "none" : "block";
 }
 
-// CLOSE MODAL
 document.getElementById("close-modal").addEventListener("click", () => {
   document.getElementById("anime-modal").classList.remove("show");
 });
 
-// MODAL WATCHLIST BUTTON
 document.getElementById("modal-watchlist-btn").addEventListener("click", () => {
   if (selectedAnime) {
     toggleWatchlist(selectedAnime.id);
   }
 });
 
-// CLOSE MODAL WHEN CLICKING OUTSIDE
 document.getElementById("anime-modal").addEventListener("click", (event) => {
   if (event.target.id === "anime-modal") {
     event.currentTarget.classList.remove("show");
